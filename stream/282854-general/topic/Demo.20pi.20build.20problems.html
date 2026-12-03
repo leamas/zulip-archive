@@ -64,5 +64,82 @@
 
 
 
-<hr><p>Last updated: Dec 02 2026 at 17:07 UTC</p>
+<a name="645512516"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/282854-general/topic/Demo%20pi%20build%20problems/near/645512516" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> TwoCan <a href="https://leamas.github.io/zulip-archive/stream/282854-general/topic/Demo.20pi.20build.20problems.html#645512516">(Dec 02 2026 at 17:48)</a>:</h4>
+<p>?? Huh. There is no wmic command in the win_deps.bat file. </p>
+<p>I've just double checked the shipdriverplugin from which the templates are derived and there is no reference to wmic. I can't even imagine why there would be.</p>
+<p>Do you recall if there is a specific package installed by chocolatey that invokes wmic?</p>
+<p>I will admit however, that I personally don't use these tools. Historically I had installed the pre-requisites manually (cmake, git, wxWidgets, poedit etc.). I think most plugin developers would have already installed the pre-requisites during their setup for building core OpenCPN.</p>
+<p>As an aside I had dinner last night with one of the key drivers of Web Based Enterprise Management (WBEM) which is the standard  that underpins Windows Management Instrumentation (WMI) of which wmic was a command line tool. Spooky huh!</p>
+
+
+
+<a name="645513382"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/282854-general/topic/Demo%20pi%20build%20problems/near/645513382" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Jim Starkey <a href="https://leamas.github.io/zulip-archive/stream/282854-general/topic/Demo.20pi.20build.20problems.html#645513382">(Dec 02 2026 at 17:51)</a>:</h4>
+<p>Here is the output from win_deps.bat:</p>
+<blockquote>
+<p>D:\plugins\Demo\build&gt;pathman add "D:\plugins\Demo\buildwin\..\cache\wxWidgets"  1&gt;nul<br>
+'pathman' is not recognized as an internal or external command,<br>
+operable program or batch file.</p>
+<p>D:\plugins\Demo\build&gt;pathman add "D:\plugins\Demo\buildwin\..\cache\wxWidgets\lib\vc_dll"  1&gt;nul<br>
+'pathman' is not recognized as an internal or external command,<br>
+operable program or batch file.</p>
+<p>D:\plugins\Demo\build&gt;if not exist D:\plugins\Demo\buildwin\\..\cache (mkdir D:\plugins\Demo\buildwin\\..\cache  )</p>
+<p>D:\plugins\Demo\build&gt;set "CONFIG_FILE=D:\plugins\Demo\buildwin\\..\cache\wx-config.bat"</p>
+<p>D:\plugins\Demo\build&gt;echo set "wxWidgets_ROOT_DIR=D:\plugins\Demo\buildwin\..\cache\wxWidgets"  1&gt;D:\plugins\Demo\buildwin\\..\cache\wx-config.bat</p>
+<p>D:\plugins\Demo\build&gt;echo set "wxWidgets_LIB_DIR=D:\plugins\Demo\buildwin\..\cache\wxWidgets\lib\vc_dll"  1&gt;&gt;D:\plugins\Demo\buildwin\\..\cache\wx-config.bat</p>
+<p>D:\plugins\Demo\build&gt;refreshenv<br>
+'wmic' is not recognized as an internal or external command,<br>
+operable program or batch file.<br>
+Refreshing environment variables from registry for cmd.exe. Please wait...Finished..<br>
+</p>
+</blockquote>
+<p><span class="user-mention silent" data-user-id="725680">TwoCan</span> <a href="#narrow/channel/282854-general/topic/Demo.20pi.20build.20problems/near/645512516">said</a>:</p>
+<blockquote>
+<p>?? Huh. There is no wmic command in the win_deps.bat file. </p>
+<p>I've just double checked the shipdriverplugin from which the templates are derived and there is no reference to wmic. I can't even imagine why there would be.</p>
+<p>I will admit however, that I personally don't use these tools. Historically I had installed the pre-requisites manually (cmake, git, wxWidgets, poedit etc.). I think most plugin developers would have already installed the pre-requisites during their setup for building core OpenCPN.</p>
+<p>As an aside I had dinner last night with one of the key drivers of Web Based Enterprise Management (WBEM) which is the standard  that underpins Windows Management Instrumentation (WMI) of which wmic was a command line tool. Spooky huh!</p>
+</blockquote>
+
+
+
+<a name="645515248"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/282854-general/topic/Demo%20pi%20build%20problems/near/645515248" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> TwoCan <a href="https://leamas.github.io/zulip-archive/stream/282854-general/topic/Demo.20pi.20build.20problems.html#645515248">(Dec 02 2026 at 17:58)</a>:</h4>
+<p>OK, now makes sense. I wouldn't have hit the problem as I have all the dependencies installed (and updated) and don't use the batch files. </p>
+<p>The problem should go away if you update chocolatey. Worth raising with Alec &amp; Mike to ensure the shipdriver template checks the chocolatey version, or the batch file is converted to a powershell script.</p>
+<p>Thanks.</p>
+
+
+
+<a name="645553860"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/282854-general/topic/Demo%20pi%20build%20problems/near/645553860" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Jim Starkey <a href="https://leamas.github.io/zulip-archive/stream/282854-general/topic/Demo.20pi.20build.20problems.html#645553860">(Dec 02 2026 at 20:19)</a>:</h4>
+<p>Sorry, but upgrading chocolatey had no effect -- same errors.</p>
+<p><span class="user-mention silent" data-user-id="725680">TwoCan</span> <a href="#narrow/channel/282854-general/topic/Demo.20pi.20build.20problems/near/645515248">said</a>:</p>
+<blockquote>
+<p>OK, now makes sense. I wouldn't have hit the problem as I have all the dependencies installed (and updated) and don't use the batch files. </p>
+<p>The problem should go away if you update chocolatey. Worth raising with Alec &amp; Mike to ensure the shipdriver template checks the chocolatey version, or the batch file is converted to a powershell script.</p>
+<p>Thanks.</p>
+</blockquote>
+
+
+
+<a name="645562352"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/282854-general/topic/Demo%20pi%20build%20problems/near/645562352" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> TwoCan <a href="https://leamas.github.io/zulip-archive/stream/282854-general/topic/Demo.20pi.20build.20problems.html#645562352">(Dec 02 2026 at 20:54)</a>:</h4>
+<p>Thanks for the feedback. </p>
+<p>I've raised an issue with Mike (aka Rasbats) on the shipdriver repo. Wonder why no one has come across this before for plugins based on the Shipdriver template? I think Mike is predominantly Mac, Alex Linux, so that may explain it? </p>
+<p>Just wondering whether it's worth running in a Windows Terminal command prompt instead of the usual Visual Studio Developer command prompt?</p>
+
+
+
+<a name="645713629"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/282854-general/topic/Demo%20pi%20build%20problems/near/645713629" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Mike Rossiter <a href="https://leamas.github.io/zulip-archive/stream/282854-general/topic/Demo.20pi.20build.20problems.html#645713629">(Dec 03 2026 at 08:49)</a>:</h4>
+<blockquote>
+<p>Mike is predominantly Mac</p>
+</blockquote>
+<p>Mostly Windows but I can test Mac. Alec is the power behind the ShipDriver Template.</p>
+
+
+
+<hr><p>Last updated: Dec 03 2026 at 18:49 UTC</p>
 </html>

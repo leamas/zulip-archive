@@ -34,5 +34,41 @@
         "id": 645486027,
         "sender_full_name": "Jim Starkey",
         "timestamp": 1796228535
+    },
+    {
+        "content": "<p>?? Huh. There is no wmic command in the win_deps.bat file. </p>\n<p>I've just double checked the shipdriverplugin from which the templates are derived and there is no reference to wmic. I can't even imagine why there would be.</p>\n<p>Do you recall if there is a specific package installed by chocolatey that invokes wmic?</p>\n<p>I will admit however, that I personally don't use these tools. Historically I had installed the pre-requisites manually (cmake, git, wxWidgets, poedit etc.). I think most plugin developers would have already installed the pre-requisites during their setup for building core OpenCPN.</p>\n<p>As an aside I had dinner last night with one of the key drivers of Web Based Enterprise Management (WBEM) which is the standard  that underpins Windows Management Instrumentation (WMI) of which wmic was a command line tool. Spooky huh!</p>",
+        "id": 645512516,
+        "sender_full_name": "TwoCan",
+        "timestamp": 1796233712
+    },
+    {
+        "content": "<p>Here is the output from win_deps.bat:</p>\n<blockquote>\n<p>D:\\plugins\\Demo\\build&gt;pathman add \"D:\\plugins\\Demo\\buildwin\\..\\cache\\wxWidgets\"  1&gt;nul<br>\n'pathman' is not recognized as an internal or external command,<br>\noperable program or batch file.</p>\n<p>D:\\plugins\\Demo\\build&gt;pathman add \"D:\\plugins\\Demo\\buildwin\\..\\cache\\wxWidgets\\lib\\vc_dll\"  1&gt;nul<br>\n'pathman' is not recognized as an internal or external command,<br>\noperable program or batch file.</p>\n<p>D:\\plugins\\Demo\\build&gt;if not exist D:\\plugins\\Demo\\buildwin\\\\..\\cache (mkdir D:\\plugins\\Demo\\buildwin\\\\..\\cache  )</p>\n<p>D:\\plugins\\Demo\\build&gt;set \"CONFIG_FILE=D:\\plugins\\Demo\\buildwin\\\\..\\cache\\wx-config.bat\"</p>\n<p>D:\\plugins\\Demo\\build&gt;echo set \"wxWidgets_ROOT_DIR=D:\\plugins\\Demo\\buildwin\\..\\cache\\wxWidgets\"  1&gt;D:\\plugins\\Demo\\buildwin\\\\..\\cache\\wx-config.bat</p>\n<p>D:\\plugins\\Demo\\build&gt;echo set \"wxWidgets_LIB_DIR=D:\\plugins\\Demo\\buildwin\\..\\cache\\wxWidgets\\lib\\vc_dll\"  1&gt;&gt;D:\\plugins\\Demo\\buildwin\\\\..\\cache\\wx-config.bat</p>\n<p>D:\\plugins\\Demo\\build&gt;refreshenv<br>\n'wmic' is not recognized as an internal or external command,<br>\noperable program or batch file.<br>\nRefreshing environment variables from registry for cmd.exe. Please wait...Finished..<br>\n</p>\n</blockquote>\n<p><span class=\"user-mention silent\" data-user-id=\"725680\">TwoCan</span> <a href=\"#narrow/channel/282854-general/topic/Demo.20pi.20build.20problems/near/645512516\">said</a>:</p>\n<blockquote>\n<p>?? Huh. There is no wmic command in the win_deps.bat file. </p>\n<p>I've just double checked the shipdriverplugin from which the templates are derived and there is no reference to wmic. I can't even imagine why there would be.</p>\n<p>I will admit however, that I personally don't use these tools. Historically I had installed the pre-requisites manually (cmake, git, wxWidgets, poedit etc.). I think most plugin developers would have already installed the pre-requisites during their setup for building core OpenCPN.</p>\n<p>As an aside I had dinner last night with one of the key drivers of Web Based Enterprise Management (WBEM) which is the standard  that underpins Windows Management Instrumentation (WMI) of which wmic was a command line tool. Spooky huh!</p>\n</blockquote>",
+        "id": 645513382,
+        "sender_full_name": "Jim Starkey",
+        "timestamp": 1796233914
+    },
+    {
+        "content": "<p>OK, now makes sense. I wouldn't have hit the problem as I have all the dependencies installed (and updated) and don't use the batch files. </p>\n<p>The problem should go away if you update chocolatey. Worth raising with Alec &amp; Mike to ensure the shipdriver template checks the chocolatey version, or the batch file is converted to a powershell script.</p>\n<p>Thanks.</p>",
+        "id": 645515248,
+        "sender_full_name": "TwoCan",
+        "timestamp": 1796234329
+    },
+    {
+        "content": "<p>Sorry, but upgrading chocolatey had no effect -- same errors.</p>\n<p><span class=\"user-mention silent\" data-user-id=\"725680\">TwoCan</span> <a href=\"#narrow/channel/282854-general/topic/Demo.20pi.20build.20problems/near/645515248\">said</a>:</p>\n<blockquote>\n<p>OK, now makes sense. I wouldn't have hit the problem as I have all the dependencies installed (and updated) and don't use the batch files. </p>\n<p>The problem should go away if you update chocolatey. Worth raising with Alec &amp; Mike to ensure the shipdriver template checks the chocolatey version, or the batch file is converted to a powershell script.</p>\n<p>Thanks.</p>\n</blockquote>",
+        "id": 645553860,
+        "sender_full_name": "Jim Starkey",
+        "timestamp": 1796242773
+    },
+    {
+        "content": "<p>Thanks for the feedback. </p>\n<p>I've raised an issue with Mike (aka Rasbats) on the shipdriver repo. Wonder why no one has come across this before for plugins based on the Shipdriver template? I think Mike is predominantly Mac, Alex Linux, so that may explain it? </p>\n<p>Just wondering whether it's worth running in a Windows Terminal command prompt instead of the usual Visual Studio Developer command prompt?</p>",
+        "id": 645562352,
+        "sender_full_name": "TwoCan",
+        "timestamp": 1796244899
+    },
+    {
+        "content": "<blockquote>\n<p>Mike is predominantly Mac</p>\n</blockquote>\n<p>Mostly Windows but I can test Mac. Alec is the power behind the ShipDriver Template.</p>",
+        "id": 645713629,
+        "sender_full_name": "Mike Rossiter",
+        "timestamp": 1796287746
     }
 ]
