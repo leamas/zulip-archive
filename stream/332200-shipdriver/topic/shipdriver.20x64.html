@@ -1,0 +1,59 @@
+<html>
+<head><meta charset="utf-8"><title>shipdriver x64 · shipdriver · Zulip Chat Archive</title></head>
+<h2>Stream: <a href="https://leamas.github.io/zulip-archive/stream/332200-shipdriver/index.html">shipdriver</a></h2>
+<h3>Topic: <a href="https://leamas.github.io/zulip-archive/stream/332200-shipdriver/topic/shipdriver.20x64.html">shipdriver x64</a></h3>
+
+<hr>
+
+<base href="https://opencpn.zulipchat.com">
+
+<head><link href="https://leamas.github.io/zulip-archive/style.css" rel="stylesheet"></head>
+
+<a name="654653049"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/332200-shipdriver/topic/shipdriver%20x64/near/654653049" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Mike Rossiter <a href="https://leamas.github.io/zulip-archive/stream/332200-shipdriver/topic/shipdriver.20x64.html#654653049">(Dec 24 2026 at 10:35)</a>:</h4>
+<p>Got the x64 build working with edits to <code>appveyor.bat</code> and <code>win_deps_x64.bat</code>. Problem is the very slow (32 minutes) build. Suggestion from Claude is to use an updated <code>appveyor.yml</code>:</p>
+<div class="codehilite"><pre><span></span><code>The updated `appveyor.yml` should make later x64 builds noticeably faster. Replace the one in your plugin root, commit and push.
+
+It makes three changes:
+* **Caches vcpkg's compiled packages**, so later builds can unpack them instead of compiling them again.
+* **Uses the vcpkg already on the AppVeyor image** (`C:\Tools\vcpkg`). This skips the clone and keeps library versions steady, so the cache stays usable.
+* **Saves the cache even if a build fails**, so a later error doesn't waste the compile time.
+
+**The first run will still be slow**, because it has to fill the cache. Judge the speed from the second run. Changing `win_deps_x64.bat`, or AppVeyor updating its image, can mean another slow build.
+</code></pre></div>
+<p>Testing with this atm.</p>
+
+
+
+<a name="654653165"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/332200-shipdriver/topic/shipdriver%20x64/near/654653165" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Notification Bot <a href="https://leamas.github.io/zulip-archive/stream/332200-shipdriver/topic/shipdriver.20x64.html#654653165">(Dec 24 2026 at 10:35)</a>:</h4>
+<p>This topic was moved here from <a class="stream-topic" data-stream-id="332200" href="/#narrow/channel/332200-shipdriver/topic/x64">#shipdriver &gt; x64</a> by <span class="user-mention silent" data-user-id="399559">Mike Rossiter</span>.</p>
+
+
+
+<a name="654658679"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/332200-shipdriver/topic/shipdriver%20x64/near/654658679" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Mike Rossiter <a href="https://leamas.github.io/zulip-archive/stream/332200-shipdriver/topic/shipdriver.20x64.html#654658679">(Dec 24 2026 at 10:59)</a>:</h4>
+<p>Now trying a build without <code>vcpkg</code>.</p>
+
+
+
+<a name="654659163"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/332200-shipdriver/topic/shipdriver%20x64/near/654659163" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Mike Rossiter <a href="https://leamas.github.io/zulip-archive/stream/332200-shipdriver/topic/shipdriver.20x64.html#654659163">(Dec 24 2026 at 11:01)</a>:</h4>
+<p>In the repo is <code>build_x64.bat</code>. This worked for local builds here and does not use <code>vcpkg</code>.</p>
+
+
+
+<a name="654664954"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/332200-shipdriver/topic/shipdriver%20x64/near/654664954" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Mike Rossiter <a href="https://leamas.github.io/zulip-archive/stream/332200-shipdriver/topic/shipdriver.20x64.html#654664954">(Dec 24 2026 at 11:24)</a>:</h4>
+<p>For local builds it does need a cache of wxWidgets-3.4.0. I made this with <code>win_deps_x64.bat</code>.</p>
+
+
+
+<a name="654667143"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/332200-shipdriver/topic/shipdriver%20x64/near/654667143" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Mike Rossiter <a href="https://leamas.github.io/zulip-archive/stream/332200-shipdriver/topic/shipdriver.20x64.html#654667143">(Dec 24 2026 at 11:33)</a>:</h4>
+<p>Build without vcpkg works and is quick +-3 minutes.</p>
+
+
+
+<hr><p>Last updated: Dec 24 2026 at 15:04 UTC</p>
+</html>

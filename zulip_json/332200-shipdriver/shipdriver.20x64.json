@@ -1,0 +1,38 @@
+[
+    {
+        "content": "<p>Got the x64 build working with edits to <code>appveyor.bat</code> and <code>win_deps_x64.bat</code>. Problem is the very slow (32 minutes) build. Suggestion from Claude is to use an updated <code>appveyor.yml</code>:</p>\n<div class=\"codehilite\"><pre><span></span><code>The updated `appveyor.yml` should make later x64 builds noticeably faster. Replace the one in your plugin root, commit and push.\n\nIt makes three changes:\n* **Caches vcpkg's compiled packages**, so later builds can unpack them instead of compiling them again.\n* **Uses the vcpkg already on the AppVeyor image** (`C:\\Tools\\vcpkg`). This skips the clone and keeps library versions steady, so the cache stays usable.\n* **Saves the cache even if a build fails**, so a later error doesn't waste the compile time.\n\n**The first run will still be slow**, because it has to fill the cache. Judge the speed from the second run. Changing `win_deps_x64.bat`, or AppVeyor updating its image, can mean another slow build.\n</code></pre></div>\n<p>Testing with this atm.</p>",
+        "id": 654653049,
+        "sender_full_name": "Mike Rossiter",
+        "timestamp": 1798108517
+    },
+    {
+        "content": "<p>This topic was moved here from <a class=\"stream-topic\" data-stream-id=\"332200\" href=\"/#narrow/channel/332200-shipdriver/topic/x64\">#shipdriver &gt; x64</a> by <span class=\"user-mention silent\" data-user-id=\"399559\">Mike Rossiter</span>.</p>",
+        "id": 654653165,
+        "sender_full_name": "Notification Bot",
+        "timestamp": 1798108549
+    },
+    {
+        "content": "<p>Now trying a build without <code>vcpkg</code>.</p>",
+        "id": 654658679,
+        "sender_full_name": "Mike Rossiter",
+        "timestamp": 1798109958
+    },
+    {
+        "content": "<p>In the repo is <code>build_x64.bat</code>. This worked for local builds here and does not use <code>vcpkg</code>.</p>",
+        "id": 654659163,
+        "sender_full_name": "Mike Rossiter",
+        "timestamp": 1798110066
+    },
+    {
+        "content": "<p>For local builds it does need a cache of wxWidgets-3.4.0. I made this with <code>win_deps_x64.bat</code>.</p>",
+        "id": 654664954,
+        "sender_full_name": "Mike Rossiter",
+        "timestamp": 1798111497
+    },
+    {
+        "content": "<p>Build without vcpkg works and is quick +-3 minutes.</p>",
+        "id": 654667143,
+        "sender_full_name": "Mike Rossiter",
+        "timestamp": 1798112003
+    }
+]
