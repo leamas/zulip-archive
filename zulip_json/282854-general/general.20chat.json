@@ -298,5 +298,29 @@
         "id": 600641496,
         "sender_full_name": "Mike Rossiter",
         "timestamp": 1780654213
+    },
+    {
+        "content": "<p>Is there a way to get the source id (serial, udp, tcp , serial) of a NMEA0183 sentence in plugins ?<br>\nI need to differentiate sentences coming from real connections and from virtual sources.</p>\n<p>There is the following available for NMEA2000  :</p>\n<div class=\"codehilite\"><pre><span></span><code>/**\n * Return source identifier (iface) of a received n2000 message of type id\n * in ev.\n */\nextern DECL_EXP std::string GetN2000Source(NMEA2000Id id, ObservedEvt ev);\n</code></pre></div>\n<p>But nothing for NMEA0183, only :</p>\n<div class=\"codehilite\"><pre><span></span><code>/** Return payload in a received n0183 message of type id in ev. */\nextern DECL_EXP std::string GetN0183Payload(NMEA0183Id id, ObservedEvt ev);\n</code></pre></div>",
+        "id": 656267658,
+        "sender_full_name": "Kupofty",
+        "timestamp": 1798558570
+    },
+    {
+        "content": "<p>Nothing I'm aware of. Could be added to api123, for  sure.</p>",
+        "id": 656276832,
+        "sender_full_name": "Alec Leamas",
+        "timestamp": 1798559814
+    },
+    {
+        "content": "<p>Actually, it should be possible to create a generic GetSource applicable to any ObservedEvt carrying a NavMsg, the superclass of all messages</p>",
+        "id": 656278407,
+        "sender_full_name": "Alec Leamas",
+        "timestamp": 1798560017
+    },
+    {
+        "content": "<p><span class=\"user-mention silent\" data-user-id=\"732045\">Kupofty</span> <a href=\"#narrow/channel/282854-general/topic//near/656267658\">said</a>:</p>\n<blockquote>\n<p>Is there a way to get the source id (serial, udp, tcp , serial) of a NMEA0183 sentence in plugins ?<br>\nI need to differentiate sentences coming from real connections and from virtual sources.</p>\n</blockquote>\n<p>Any chance of arranging different sender IDs?<br>\n<code>$OCRMB vs $XYRMB</code></p>\n<p>When sending from the JavaScript plugin, I use a sender ID of <code>JS</code> and use that to distinguish between those and native messages.  Of course, this needs you to be able to set the sender ID.</p>",
+        "id": 656347729,
+        "sender_full_name": "Tony Voss",
+        "timestamp": 1798569373
     }
 ]

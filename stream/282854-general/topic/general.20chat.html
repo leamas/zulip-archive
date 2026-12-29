@@ -417,5 +417,48 @@ Are you able to modify the "artifact lifecycle" or is it something fixed for all
 
 
 
-<hr><p>Last updated: Dec 29 2026 at 12:37 UTC</p>
+<a name="656267658"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/282854-general/topic/general%20chat/near/656267658" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Kupofty <a href="https://leamas.github.io/zulip-archive/stream/282854-general/topic/general.20chat.html#656267658">(Dec 29 2026 at 15:36)</a>:</h4>
+<p>Is there a way to get the source id (serial, udp, tcp , serial) of a NMEA0183 sentence in plugins ?<br>
+I need to differentiate sentences coming from real connections and from virtual sources.</p>
+<p>There is the following available for NMEA2000  :</p>
+<div class="codehilite"><pre><span></span><code>/**
+ * Return source identifier (iface) of a received n2000 message of type id
+ * in ev.
+ */
+extern DECL_EXP std::string GetN2000Source(NMEA2000Id id, ObservedEvt ev);
+</code></pre></div>
+<p>But nothing for NMEA0183, only :</p>
+<div class="codehilite"><pre><span></span><code>/** Return payload in a received n0183 message of type id in ev. */
+extern DECL_EXP std::string GetN0183Payload(NMEA0183Id id, ObservedEvt ev);
+</code></pre></div>
+
+
+
+<a name="656276832"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/282854-general/topic/general%20chat/near/656276832" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Alec Leamas <a href="https://leamas.github.io/zulip-archive/stream/282854-general/topic/general.20chat.html#656276832">(Dec 29 2026 at 15:56)</a>:</h4>
+<p>Nothing I'm aware of. Could be added to api123, for  sure.</p>
+
+
+
+<a name="656278407"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/282854-general/topic/general%20chat/near/656278407" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Alec Leamas <a href="https://leamas.github.io/zulip-archive/stream/282854-general/topic/general.20chat.html#656278407">(Dec 29 2026 at 16:00)</a>:</h4>
+<p>Actually, it should be possible to create a generic GetSource applicable to any ObservedEvt carrying a NavMsg, the superclass of all messages</p>
+
+
+
+<a name="656347729"></a>
+<h4><a href="https://opencpn.zulipchat.com#narrow/stream/282854-general/topic/general%20chat/near/656347729" class="zl"><img src="https://leamas.github.io/zulip-archive/assets/img/zulip.svg" alt="view this post on Zulip" style="width:20px;height:20px;"></a> Tony Voss <a href="https://leamas.github.io/zulip-archive/stream/282854-general/topic/general.20chat.html#656347729">(Dec 29 2026 at 18:36)</a>:</h4>
+<p><span class="user-mention silent" data-user-id="732045">Kupofty</span> <a href="#narrow/channel/282854-general/topic//near/656267658">said</a>:</p>
+<blockquote>
+<p>Is there a way to get the source id (serial, udp, tcp , serial) of a NMEA0183 sentence in plugins ?<br>
+I need to differentiate sentences coming from real connections and from virtual sources.</p>
+</blockquote>
+<p>Any chance of arranging different sender IDs?<br>
+<code>$OCRMB vs $XYRMB</code></p>
+<p>When sending from the JavaScript plugin, I use a sender ID of <code>JS</code> and use that to distinguish between those and native messages.  Of course, this needs you to be able to set the sender ID.</p>
+
+
+
+<hr><p>Last updated: Dec 29 2026 at 20:26 UTC</p>
 </html>
